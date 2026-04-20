@@ -29,7 +29,6 @@ def build_windows(
     if not segments:
         return []
 
-    # First, flatten to sentences with timestamps using word timings when present.
     sentences: list[Window] = []
     for seg in segments:
         text = seg.text.strip()
@@ -40,7 +39,6 @@ def build_windows(
             sentences.append(Window(seg.start, seg.end, text))
             continue
 
-        # Distribute word timings across sentences by character offset.
         char_cursor = 0
         word_idx = 0
         words = seg.words
@@ -51,7 +49,6 @@ def build_windows(
 
             s_start = None
             s_end = None
-            # Walk the word list greedily.
             while word_idx < len(words):
                 w = words[word_idx]
                 w_start = float(w.get("start", seg.start))
@@ -60,7 +57,6 @@ def build_windows(
                     s_start = w_start
                 s_end = w_end
                 word_idx += 1
-                # Stop once we've consumed roughly the chars in this sentence.
                 if word_idx >= len(words):
                     break
                 consumed = sum(
@@ -76,7 +72,6 @@ def build_windows(
                 )
             )
 
-    # Greedy pack sentences into windows near target_seconds.
     windows: list[Window] = []
     cur_text: list[str] = []
     cur_start: float | None = None
@@ -92,7 +87,6 @@ def build_windows(
 
     if cur_text and cur_start is not None:
         if windows and (cur_end - cur_start) < min_seconds:
-            # Append tail to previous window.
             prev = windows[-1]
             windows[-1] = Window(
                 prev.start, cur_end, prev.text + " " + " ".join(cur_text)

@@ -1,4 +1,3 @@
-"""Chapter title + summary via Qwen2.5-3B-Instruct (4-bit)."""
 from __future__ import annotations
 
 import gc
@@ -69,7 +68,6 @@ class Summarizer:
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
-    # ---------- internals ----------
     def _truncate(self, text: str) -> str:
         ids = self.tokenizer(text, add_special_tokens=False).input_ids
         if len(ids) <= self.max_input_tokens:

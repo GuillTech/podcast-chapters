@@ -1,4 +1,3 @@
-"""Passage embeddings with BAAI/bge-small-en-v1.5 (CPU by default)."""
 from __future__ import annotations
 
 import numpy as np
@@ -13,7 +12,6 @@ class Embedder:
 
     def embed_windows(self, windows: list[Window]) -> np.ndarray:
         texts = [w.text for w in windows]
-        # bge-small: no prefix needed for passages; normalize for cosine.
         emb = self.model.encode(
             texts,
             batch_size=32,

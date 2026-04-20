@@ -1,4 +1,3 @@
-"""WhisperX wrapper: ASR + forced word-level alignment."""
 from __future__ import annotations
 
 import gc
@@ -32,7 +31,6 @@ def transcribe(
     language: str = "en",
 ) -> list[Segment]:
     """Transcribe with WhisperX and return sentence-ish segments w/ word timings."""
-    # 1) ASR (VAD-chunked) via faster-whisper backend.
     asr = whisperx.load_model(
         model_name,
         device=device,

@@ -1,4 +1,3 @@
-"""End-to-end orchestrator with sequential GPU loading for 6 GB cards."""
 from __future__ import annotations
 
 import gc

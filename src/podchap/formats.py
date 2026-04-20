@@ -1,4 +1,3 @@
-"""Output writers: JSON, Markdown, YouTube chapters, SRT."""
 from __future__ import annotations
 
 import json
