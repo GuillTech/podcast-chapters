@@ -105,7 +105,8 @@ python app.py
 
 Opens a local web interface at `http://localhost:7860` with interactive controls for all pipeline parameters, a live chapter preview, and downloadable output files.
 
-![Gradio UI example](image.png)
+<img src="image.png" alt="Alt Text" width="300" height="200">
+
 ## Output Formats
 
 For an input file `episode.mp3`, the pipeline produces:
