@@ -1,0 +1,14 @@
+numpy<2.1
+ctranslate2>=4.5.0
+faster-whisper>=1.1.0
+whisperx>=3.3.1
+transformers>=4.46.0
+accelerate>=1.1.0
+bitsandbytes>=0.45
+sentence-transformers>=3.3.0
+scipy>=1.13
+scikit-learn>=1.5
+nltk>=3.9
+gradio>=5.6
+rich>=13.9
+typer>=0.13
